@@ -30,5 +30,5 @@ def answer_create(question_id: int,
     #왼쪽은 호출받는 함수의 매개변수 이름, 오른쪽은 조회한 질문 객체
     #왼쪽은 호출받는 함수의 매개변수 이름, 오른쪽은 현재 함수에서 전달받은 답변 데이터
     answer_crud.create_answer(db, question=question,
-                    answer_create=_answer_create,
-                    user=current_user)
+                              answer_create=_answer_create,
+                              user=current_user)

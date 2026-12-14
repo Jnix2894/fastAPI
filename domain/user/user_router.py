@@ -121,7 +121,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         headers={"WWW-Authenticate": "Bearer"},
     )
     try:
-        # 2. JMT 토큰 검증 및 데이터 추출
+        # 2. JWT 토큰 검증 및 데이터 추출
         # oauth2_scheme은 OAuth2PasswordBearer로 생성한 객체이다.
         # Authorization 헤더의 Bearer 토큰을 자동으로 추출하여
         # token 매개변수에 전달한다.
