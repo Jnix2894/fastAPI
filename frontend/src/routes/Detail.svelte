@@ -9,7 +9,7 @@
     export let params = {}
     //Detail 컴포넌트를 호출할때 전달한 파라미터 값을 읽으려면 다음과 같이 params 변수를 선언
     let question_id = params.question_id
-    let question = {answers:[], voter:[]} 
+    let question = {answers:[], voter:[], content: ''} 
     let content = ""
     let error = {detail:[]}
 
@@ -113,6 +113,9 @@
     <div class="card my-3">
         <div class="card-body">
             <div class="card-text" style="white-space: pre-line;">{question.content}</div>
+            <div class="card-text">
+                {@html marked.parse(question.content)}
+            </div>
             <div class="d-flex justify-content-end">
                 {#if question.modify_date }
                 <div class="badge bg-light text-dark p-2 text-start mx-3"> 
@@ -149,7 +152,9 @@
     {#each question.answers as answer} 
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;">{answer.content}</div>
+            <div class="card-text">
+                {@html marked.parse(question.content)}
+            </div>
             <div class="d-flex justify-content-end">
                 {#if answer.modify_date }
                 <div class="badge bg-light text-dark p-2 text-start mx-3"> 
