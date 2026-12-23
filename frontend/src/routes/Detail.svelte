@@ -72,8 +72,8 @@
             )
         } 
     }
-    
-        function vote_question(_question_id) {
+
+    function vote_question(_question_id) {
         if(window.confirm('정말로 추천하시겠습니까?')) { 
             let url = "/api/question/vote"
             let params = {
@@ -88,7 +88,7 @@
                 }
             )
         }
-    }
+    }    
 
     function vote_answer(answer_id) {
         if(window.confirm('정말로 추천하시겠습니까?')) { 
@@ -113,7 +113,6 @@
     <h2 class="border-bottom py-2">{question.subject}</h2> 
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;">{question.content}</div>
             <div class="card-text">
                 {@html marked.parse(question.content)}
             </div>
@@ -134,7 +133,7 @@
                     on:click="{vote_question(question.id)}"> 
                     추천
                     <span class="badge rounded-pill bg-success">{ question.voter.length }</span>
-                </button>
+                </button>            
                 {#if question.user && $username === question.user.username} 
                     <a use:link href="/question-modify/{question.id}"
                         class="btn btn-sm btn-outline-secondary">수정</a> 
@@ -154,7 +153,7 @@
     <div class="card my-3">
         <div class="card-body">
             <div class="card-text">
-                {@html marked.parse(question.content)}
+                {@html marked.parse(answer.content)}
             </div>
             <div class="d-flex justify-content-end">
                 {#if answer.modify_date }
@@ -173,7 +172,7 @@
                     on:click="{vote_answer(answer.id)}">
                     추천
                     <span class="badge rounded-pill bg-success">{ answer.voter.length }</span>
-                </button>
+                </button>              
                 {#if answer.user && $username === answer.user.username } 
                 <a use:link href="/answer-modify/{answer.id}"
                     class="btn btn-sm btn-outline-secondary">수정 </a> 

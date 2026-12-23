@@ -8,7 +8,7 @@
     let question_list = [] 
     let size = 10
     let total = 0
-    let kw = ''
+    let kw = ''    
     $: total_page = Math.ceil(total/size)    
 
     function get_question_list() { 
@@ -24,7 +24,6 @@
         }) 
     }
     $:$page, $keyword, get_question_list()
-
 </script>
 
 <div class="container my-3">
@@ -70,6 +69,7 @@
     <!-- 페이징 처리 시작 -->
     <ul class="pagination justify-content-center"> 
         <!-- 이전 페이지 -->
+        <!-- 이전 페이지가 없으면 비활성 -->
         <li class="page-item {$page <= 0 && 'disabled'}">
             <button class="page-link" on:click="{() => $page--}">이전</button>
         </li>
